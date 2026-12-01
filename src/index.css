@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cursive: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-blush-50: #fff8fa;
+  --color-blush-100: #fdf2f5;
+  --color-blush-200: #fce4ec;
+  --color-blush-300: #f8bbd0;
+  --color-blush-400: #f48fb1;
+  --color-rose-gold: #b76e79;
+  --color-rose-deep: #5c2a3a;
+  --color-champagne: #d4af37;
+  --color-champagne-soft: #e6c97a;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: #fdf2f5;
+    color: #4a2530;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Subtle luxury floral & arabesque background pattern */
+.bg-luxury-floral {
+  background-color: #fdf2f5;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(248, 187, 208, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(244, 143, 177, 0.22) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b76e79' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M40 12c4 8 12 12 20 12-8 4-12 12-12 20-4-8-12-12-20-12 8-4 12-12 12-20z'/%3E%3Ccircle cx='40' cy='32' r='2.5'/%3E%3Cpath d='M0 52c4 8 12 12 20 12-8 4-12 12-12 20M80 52c-4 8-12 12-20 12 8 4 12 12 12 20'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fine linen / cardstock paper grain */
+.paper-texture {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(253, 242, 245, 0.94) 55%, rgba(252, 228, 236, 0.9) 100%),
+    radial-gradient(rgba(183, 110, 121, 0.05) 1px, transparent 0);
+  background-size: 100% 100%, 16px 16px;
+}
+
+/* Champagne & Rose Gold Metallic Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #9a6b44 0%, #d4af37 32%, #b76e79 65%, #c9a050 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft rose-gold border shimmer */
+.gold-hairline-frame {
+  box-shadow:
+    0 24px 60px -18px rgba(138, 68, 86, 0.22),
+    0 0 0 1px rgba(212, 175, 55, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+/* 3D card perspective utilities */
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes gentle-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer {
+  animation: gentle-shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes float-petal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 108vh, 0) rotate(var(--spin-deg, 260deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -20px), -140px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15) rotate(22deg);
+  }
+}
+
+.petal-particle {
+  animation: float-petal var(--duration, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.heart-particle {
+  animation: float-heart var(--duration, 7s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle-particle {
+  animation: twinkle-star var(--duration, 3.6s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-particle,
+  .heart-particle,
+  .sparkle-particle,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
