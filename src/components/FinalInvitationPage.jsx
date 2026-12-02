@@ -96,7 +96,8 @@ export function FinalInvitationPage() {
             </p>
           </div>
         </div>
+        
       </motion.div>
     </section>
-  );
+      );
 }

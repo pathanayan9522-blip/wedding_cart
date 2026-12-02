@@ -128,8 +128,8 @@ export const weddingConfig = {
 
   finalInvitation: {
     eyebrow: 'Ek Dil Se Nishtha',
-    heading: 'Fupi Ki Shadi Mein Jarur Aana',
-    message: 'Aapki muskurahat, aashirwad aur saath humare liye is khushi ko aur bhi khaas bana dega.',
+    heading: 'Shadi Mein Jarur Aana',
+    message: '"Ziyan","Haider-Ali","Hammad","Osman".',
     dateLabel: 'Phir milenge',
     date: '13 December 2026',
     signature: 'Aapki apni Saniya & Uzaif',
