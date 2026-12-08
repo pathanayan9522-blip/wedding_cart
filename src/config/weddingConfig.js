@@ -127,7 +127,7 @@ export const weddingConfig = {
   },
 
   finalInvitation: {
-    eyebrow: 'Ek Dil Se Nishta',
+    eyebrow: 'Ek Dil Se Rishta',
     heading: 'Shadi Mein Jarur Aana',
     message: '"Ziyan","Haider-Ali","Hammad","Osman".',
     dateLabel: 'Phir milenge',
